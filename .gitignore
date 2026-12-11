@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/
+data-*/
+*.tsbuildinfo
+.xpaper.lock
+test/*.pdf
+release/

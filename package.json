@@ -1,0 +1,31 @@
+{
+  "name": "x-paper",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.19" },
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "setup": "node scripts/setup.mjs",
+    "onboard": "tsx scripts/onboard.ts",
+    "dev": "node scripts/dev.mjs",
+    "build": "tsc --noEmit && npm run build --workspaces --if-present",
+    "start": "node apps/server/dist/main.js",
+    "start:open": "node apps/server/dist/main.js --open",
+    "package:win-portable": "node scripts/package-portable-win.mjs",
+    "library-backup": "tsx scripts/library-backup.ts",
+    "test": "vitest run",
+    "test:pdf-corpus": "tsx tools/qa/pdf-corpus.mts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.0.0"
+  },
+  "overrides": {
+    "pdfjs-dist": { "@napi-rs/canvas": "npm:empty-npm-package@1.0.0" },
+    "tsup": { "esbuild": "0.28.2" }
+  }
+}

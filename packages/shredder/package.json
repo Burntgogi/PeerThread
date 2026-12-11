@@ -1,0 +1,4 @@
+{
+  "name": "@xpaper/shredder", "version": "1.0.0", "license": "AGPL-3.0-only", "type": "module", "private": true,
+  "exports": "./src/index.ts", "dependencies": { "@xpaper/shared": "1.0.0" }
+}

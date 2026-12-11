@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --x-accent: #1d9bf0;
+    --x-like: #f91880;
+    --x-border: #eff3f4;
+  }
+
+  .dark {
+    --x-border: #2f3336;
+  }
+
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+  }
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.38); }
+  55% { transform: scale(0.9); }
+  80% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes highlightFlash {
+  0% { background-color: rgba(29, 155, 240, 0.24); }
+  65% { background-color: rgba(29, 155, 240, 0.14); }
+  100% { background-color: transparent; }
+}
+
+.animate-heart-pop {
+  animation: heartPop 0.36s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+}
+
+.animate-highlight-flash {
+  animation: highlightFlash 2.6s ease-out;
+}
+
+/* KaTeX overflow safety */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}

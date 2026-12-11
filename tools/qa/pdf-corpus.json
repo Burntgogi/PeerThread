@@ -1,0 +1,136 @@
+[
+  {
+    "name": "en-1512.04464.pdf",
+    "source": "https://arxiv.org/abs/1512.04464",
+    "sha256": "2d0b94ad5505fe533a43b952d90947ff36bb0cf06f5101799e4101d9e5b1c465",
+    "cards": 418,
+    "lang": "en",
+    "kind": "explicit",
+    "abstractSha256": "b8d6e4eae2d9d9481105d8a1193d7abfd4d153d5f21bf4d752a2d1f076c079c1",
+    "timelineSha256": "7240a05bc5df833c921c67360de318e37a06a28bf5e54fd385a10a47f5ebdfff"
+  },
+  {
+    "name": "en-1706.03762.pdf",
+    "source": "https://arxiv.org/abs/1706.03762",
+    "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+    "cards": 258,
+    "lang": "en",
+    "kind": "explicit",
+    "abstractSha256": "3c3b8f01798c0ee27a07a93f1f79e2600717750b170e33709197c2aa400fe80c",
+    "timelineSha256": "c69669e0cd4889bc56f31e4016027d087a952f6e6c757c4bd2a60ab53bac1000",
+    "fixture": "apps/server/test/fixtures/1706.03762.pdf"
+  },
+  {
+    "name": "en-2304.02643.pdf",
+    "source": "https://arxiv.org/abs/2304.02643",
+    "sha256": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "cards": 1345,
+    "lang": "en",
+    "kind": "explicit",
+    "abstractSha256": "306e0c19b973b916e0a341d04deaf4c744b9ffe831c8f1b8206e0d184920c9c7",
+    "timelineSha256": "5de8ae05e2e7c141e643b9801df9da5d214639e1ec08882c1b9fbd9ce998b2b3"
+  },
+  {
+    "name": "en-2510.20833.pdf",
+    "source": "https://arxiv.org/abs/2510.20833",
+    "sha256": "60eb5799bfdbf356c0134427f1c98ce861d9a46d52cd83f593a7e90f475d2f17",
+    "cards": 61,
+    "lang": "en",
+    "kind": "none",
+    "abstractSha256": null,
+    "timelineSha256": "5975d0db3f1edecf0c8b46d2d6ae36547779e8e492425672d906c249f9ef14d8"
+  },
+  {
+    "name": "en-2603.08555.pdf",
+    "source": "https://arxiv.org/abs/2603.08555",
+    "sha256": "98b39d1686a03e5d396e9838cb92d18a2434926315995606840f79c0e4579ad2",
+    "cards": 1449,
+    "lang": "en",
+    "kind": "explicit",
+    "abstractSha256": "4d4bee33a4c4b393883a00ea583175fb4bf145d3a8e84bd32dfe98a18fb3e72e",
+    "timelineSha256": "d9cf3c1de5e071b5fe911420bab1791fc6bdc59c4efa77d78dbca8c250450bfe"
+  },
+  {
+    "name": "ko-femcritic-43-343.pdf",
+    "source": "https://www.accesson.kr/femcritic/assets/pdf/41883/journal-0-43-343.pdf",
+    "sha256": "b83e878c79404be17e336b5a7174f117eb6da9853358839593639267df7603ff",
+    "cards": 262,
+    "lang": "ko",
+    "kind": "explicit",
+    "abstractSha256": "680287feb0b2a256619141614125a0787af91f488059f3747075fdbf993c8343",
+    "timelineSha256": "247b736677ccbff4b5c1cfd3d0ee8d80dc1b2ed8d91bd1e55ceb545152589e65"
+  },
+  {
+    "name": "ko-kculture-3-245.pdf",
+    "source": "https://www.accesson.kr/kculture/assets/pdf/59796/journal-3-0-245.pdf",
+    "sha256": "8cc7c87559d26858dd054b631ad32cb1ab2b2d395df726eae55c80759c72bb9a",
+    "cards": 350,
+    "lang": "ko",
+    "kind": "explicit",
+    "abstractSha256": "93252d7980c2d12978dbc1922e3281dc8dccc6907c62cacc3da7361b7d3a1b37",
+    "timelineSha256": "a2c79a636cf1f228ed5f7376b468f0a0fc4d6ca366f445f371d99de5e10ba004"
+  },
+  {
+    "name": "ko-kosim-42-3-287.pdf",
+    "source": "https://www.accesson.kr/kosim/assets/pdf/57374/journal-42-3-287.pdf",
+    "sha256": "8cb8b4d25a5256c3bec5ea9cb16bae20dd7e71995fda87977479f8576ca2f376",
+    "cards": 413,
+    "lang": "ko",
+    "kind": "explicit",
+    "abstractSha256": "8bf91df25960be5c7c7229e943e5a509340b32300706f4d7bc83149016f9ce84",
+    "timelineSha256": "2cf5dab53b3dbee6c96507b64569622627504ce4abbc926122e047d64bfcd02e"
+  },
+  {
+    "name": "ko-kslis-44-4-75.pdf",
+    "source": "https://www.accesson.kr/kslis/assets/pdf/9012/journal-44-4-75.pdf",
+    "sha256": "b43930e01094c3041fd5e542241468d36822ab19f1642e728ed8430b604e974f",
+    "cards": 367,
+    "lang": "ko",
+    "kind": "explicit",
+    "abstractSha256": "b4fc3842679954bd3d0351269d43aa47b90eae98566ad9e01171b738503cf760",
+    "timelineSha256": "ecc1f3ff53bed8e84e07bfe5bd134401adbeb156f32bd9e1cad792a5fc3f4e08"
+  },
+  {
+    "name": "ko-ksq-46-3-239.pdf",
+    "source": "https://www.accesson.kr/ksq/assets/pdf/41252/journal-46-3-239.pdf",
+    "sha256": "e9e0a7010abbaae5b4a2616bf41bdba2e93b783e3168e93805676146452e8154",
+    "cards": 455,
+    "lang": "ko",
+    "kind": "explicit",
+    "abstractSha256": "6e7b28fa0708f2b5e54accce4a93a18d9828dc5ccd9b40dea87541d03d5a97a8",
+    "timelineSha256": "a733ce9ab4d167e938c413c8db587a0cbaeb49ef77ce1fa11089c3a0ab51445d"
+  },
+  {
+    "name": "2611.27973v1.pdf",
+    "source": "https://arxiv.org/abs/2611.27973v1",
+    "sha256": "c20be4e83216c120d5bca104f42c2c4be78f278ad27241814261dbfd49046c81",
+    "cards": 648,
+    "lang": "en",
+    "kind": "inferred",
+    "abstractSha256": "8956a023b259a5dab759891be3f9695be7f7087d35b1204146644abdf6c77dab",
+    "timelineSha256": "e100d59c1a7fe1c4dc2e665444e0ccbae8b7c99e05a4b9fe57e888471bbed881",
+    "sample": "test/2611.27973v1.pdf"
+  },
+  {
+    "name": "4-언론정보연구-62권3호-홍남희.pdf",
+    "source": "https://doi.org/10.22174/jcr.2025.62.3.93",
+    "sha256": "17044eddd291aad9bab7702f6d369e5c6b31553b025c9f762df6c2e915b85237",
+    "cards": 381,
+    "lang": "ko",
+    "kind": "explicit",
+    "abstractSha256": "20be6e03755b0528e28163a66e0cdb16de72f42e9c4e981098652d748d9e6226",
+    "timelineSha256": "b9e8d392e65bd5900f0b1aa09ee385999593b83318a1361766a035bf4c3fd234",
+    "sample": "test/4-언론정보연구-62권3호-홍남희.pdf"
+  },
+  {
+    "name": "1512.03385.pdf",
+    "source": "https://arxiv.org/abs/1512.03385",
+    "sha256": "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+    "cards": 416,
+    "lang": "en",
+    "kind": "explicit",
+    "abstractSha256": "bd6fba8cb8c84e52ddfdb8164298c9e51205010f696acfaae720121ef0862d88",
+    "timelineSha256": "1d4dbdb1e4ed419c89795405df80db0c81b9ae1873010437b7d562f090b889af",
+    "fixture": "apps/server/test/fixtures/1512.03385.pdf"
+  }
+]
