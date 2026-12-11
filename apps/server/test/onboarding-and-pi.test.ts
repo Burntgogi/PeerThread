@@ -93,6 +93,36 @@ test('changing local provider base_url invalidates existing API key unless repla
   }
 })
 
+test('stored non-loopback HTTP providers stay disabled until their URL is repaired', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'xpaper-insecure-provider-'))
+  const id = 'local-legacy'
+  const path = '/api/local-providers/' + id
+  let instance: ReturnType<typeof createApp> | undefined
+  try {
+    instance = createApp({ dataDir: dir, dev: true })
+    const legacy = { id, name: 'Legacy provider', api: 'openai-completions', base_url: 'http://example.com/v1' }
+    instance.db.prepare('INSERT INTO local_providers VALUES (?, ?)').run(id, JSON.stringify(legacy))
+    writeFileSync(join(dir, 'credentials.json'), JSON.stringify({ [id]: { type: 'api_key', key: 'fixture-key' } }))
+    instance.close()
+
+    instance = createApp({ dataDir: dir, dev: true })
+    const request = makeRequester(instance)
+    const listed = await request('/api/local-providers')
+    expect(listed.items).toContainEqual({ ...legacy, has_api_key: true })
+    await request(`/api/providers/${id}/models?refresh=1`, 404)
+    await request('/api/local-providers', 409, 'POST', { id, name: legacy.name, base_url: 'https://api.example.com/v1' })
+    await request(path, 400, 'PATCH', { api_key: 'replacement-key' })
+
+    const repaired = await request(path, 200, 'PATCH', { base_url: 'https://api.example.com/v1' })
+    expect(repaired).toMatchObject({ base_url: 'https://api.example.com/v1', has_api_key: false })
+    const providers = await request('/api/providers')
+    expect(providers.items).toContainEqual(expect.objectContaining({ id, kind: 'local' }))
+  } finally {
+    instance?.close()
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 test('failed Pi request (HTTP 401 via onResponse) maps to auth_failed and charges 0 tokens', async () => {
   const server = createServer((req, res) => {
     if (req.url === '/v1/models') {

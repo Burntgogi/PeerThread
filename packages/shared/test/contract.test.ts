@@ -46,3 +46,24 @@ test('validates query strings and preserves PATCH omission', () => {
   expect(AgentPatch.parse({ avatar: null })).toEqual({ avatar: null })
   expect(charLen('  한   👩‍🔬 ')).toBe(3)
 })
+
+test.each([
+  ['http://127.0.0.1:11434/v1', true],
+  ['http://localhost:11434/v1', true],
+  ['http://LOCALHOST:11434/v1', true],
+  ['http://[::1]:11434/v1', true],
+  ['https://api.example.com/v1', true],
+  ['http://example.com/v1', false],
+  ['http://localhost.example.com/v1', false],
+  ['http://localhoſt:11434/v1', false],
+  ['http://127.0.0.2:11434/v1', false],
+  ['http://127.1:11434/v1', false],
+  ['https://user:secret@api.example.com/v1', false],
+  ['https://@api.example.com/v1', false],
+  ['http://secret@localhost:11434/v1', false],
+  ['ftp://localhost/v1', false],
+  ['invalid URL', false],
+])('validates model provider URL %s on create and patch', (base_url, allowed) => {
+  expect(routes.createLocalProvider.body.safeParse({ name: 'Fixture provider', base_url }).success).toBe(allowed)
+  expect(routes.patchLocalProvider.body.safeParse({ base_url }).success).toBe(allowed)
+})

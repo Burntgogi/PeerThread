@@ -11,22 +11,63 @@ on:
         required: true
         type: string
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   build-win-portable:
+    permissions:
+      contents: read
     runs-on: windows-2022
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      commit: ${{ steps.checkout-tag.outputs.commit }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Validate release tag
+        id: tag
+        shell: pwsh
+        env:
+          DISPATCH_TAG: ${{ inputs.tag }}
+        run: |
+          if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') {
+            $tag = $env:DISPATCH_TAG
+          } else {
+            if ($env:GITHUB_EVENT_NAME -ne 'push' -or $env:GITHUB_REF_TYPE -cne 'tag') { throw 'Expected a tag push or a manual dispatch.' }
+            $tag = $env:GITHUB_REF_NAME
+          }
+          if ($tag -cnotmatch '\Av[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?\z') {
+            throw 'Invalid release tag. Expected a version such as v0.1.0-beta.'
+          }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
 
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: refs/tags/${{ steps.tag.outputs.tag }}
+          persist-credentials: false
+
+      - name: Verify checked out tag
+        id: checkout-tag
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          $tagRef = "refs/tags/$env:RELEASE_TAG"
+          $tagCommit = git rev-parse --verify "${tagRef}^{commit}"
+          if ($LASTEXITCODE -ne 0) { throw "Release tag $tagRef does not resolve to a commit." }
+          $head = git rev-parse --verify HEAD
+          if ($LASTEXITCODE -ne 0 -or $head -cne $tagCommit) { throw "HEAD does not match release tag $tagRef." }
+          if ($env:GITHUB_EVENT_NAME -eq 'push') {
+            $pushedCommit = git rev-parse --verify "${env:GITHUB_SHA}^{commit}"
+            if ($LASTEXITCODE -ne 0 -or $head -cne $pushedCommit) { throw "Release tag $tagRef does not match the push event." }
+          }
+          "commit=$head" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22.23.5
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Run unit and integration tests
         run: npm test
@@ -37,30 +78,70 @@ jobs:
       - name: Build server and web
         run: npm run build
 
-      - name: Resolve release tag
-        id: meta
-        shell: pwsh
-        run: |
-          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
-          if ([string]::IsNullOrWhiteSpace($tag)) { throw "Release tag is empty" }
-          $prerelease = if ($tag -match "-") { "true" } else { "false" }
-          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-          "prerelease=$prerelease" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-
       - name: Package Windows x64 Portable ZIP
-        run: node scripts/package-portable-win.mjs --version "${{ steps.meta.outputs.tag }}" --out-dir release
+        env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+        run: node scripts/package-portable-win.mjs --version $env:RELEASE_TAG --out-dir release
 
       - name: Smoke-test unpacked Portable ZIP
-        run: node scripts/smoke-portable-win.mjs "release/PeerThread-${{ steps.meta.outputs.tag }}-win-x64.zip"
+        env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+        run: node scripts/smoke-portable-win.mjs "release/PeerThread-$env:RELEASE_TAG-win-x64.zip"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-portable
+          path: |
+            release/PeerThread-${{ steps.tag.outputs.tag }}-win-x64.zip
+            release/SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0
+
+  publish-release:
+    needs: build-win-portable
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    concurrency:
+      group: release-portable-${{ needs.build-win-portable.outputs.tag }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: windows-portable
+          path: release
+
+      - name: Verify portable ZIP checksum
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ needs.build-win-portable.outputs.tag }}
+        run: |
+          $zipName = "PeerThread-$env:RELEASE_TAG-win-x64.zip"
+          $manifest = Get-Content -LiteralPath 'release/SHA256SUMS.txt' -Raw
+          $pattern = '\A([0-9a-fA-F]{64})  ' + [regex]::Escape($zipName) + '\r?\n?\z'
+          if ($manifest -cnotmatch $pattern) { throw "Invalid checksum manifest for $zipName." }
+          $expected = $Matches[1]
+          $actual = (Get-FileHash -LiteralPath "release/$zipName" -Algorithm SHA256).Hash
+          if ($actual -ine $expected) { throw "SHA-256 checksum mismatch for $zipName." }
 
       - name: Publish GitHub Release assets
         shell: pwsh
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ needs.build-win-portable.outputs.tag }}
+          BUILT_COMMIT: ${{ needs.build-win-portable.outputs.commit }}
         run: |
-          $tag = "${{ steps.meta.outputs.tag }}"
-          $zip = "release/PeerThread-$tag-win-x64.zip"
-          $sums = "release/SHA256SUMS.txt"
+          $tag = $env:RELEASE_TAG
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) { throw "GitHub release $tag already exists. Existing release assets are immutable in this workflow." }
+
+          $tagRef = [uri]::EscapeDataString("refs/tags/$tag")
+          $remoteCommit = gh api "repos/$env:GH_REPO/commits/$tagRef" --jq '.sha'
+          if ($LASTEXITCODE -ne 0 -or $remoteCommit -cne $env:BUILT_COMMIT) {
+            throw "Release tag $tag no longer points to the built commit."
+          }
+
           $notes = @(
             "## PeerThread $tag (Windows x64 Portable)",
             "",
@@ -68,17 +149,11 @@ jobs:
             '- Unzip and double-click `PeerThread.cmd` to start PeerThread and open `http://127.0.0.1:8787` automatically.',
             '- Licensed under **GNU AGPL-3.0-only**.'
           ) -join "`n"
-          $notesFile = Join-Path $env:RUNNER_TEMP "release-notes.md"
+          $notesFile = Join-Path $env:RUNNER_TEMP 'release-notes.md'
           [IO.File]::WriteAllText($notesFile, $notes, [Text.UTF8Encoding]::new($false))
 
-          gh release view $tag *> $null
-          if ($LASTEXITCODE -eq 0) {
-            gh release upload $tag $zip $sums --clobber
-          } else {
-            $args = @("release", "create", $tag, $zip, $sums, "--title", "PeerThread $tag", "--notes-file", $notesFile)
-            if ("${{ steps.meta.outputs.prerelease }}" -eq "true") {
-              $args += "--prerelease"
-            }
-            & gh @args
-          }
+          $releaseArgs = @('release', 'create', $tag, "release/PeerThread-$tag-win-x64.zip", 'release/SHA256SUMS.txt',
+            '--verify-tag', '--title', "PeerThread $tag", '--notes-file', $notesFile)
+          if ($tag.Contains('-')) { $releaseArgs += '--prerelease' }
+          & gh @releaseArgs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

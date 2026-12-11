@@ -5,10 +5,10 @@ import { openAICompletionsApi } from '@earendil-works/pi-ai/api/openai-completio
 import { openAIResponsesApi } from '@earendil-works/pi-ai/api/openai-responses.lazy'
 import { anthropicMessagesApi } from '@earendil-works/pi-ai/api/anthropic-messages.lazy'
 import type { Hono } from 'hono'
-import { ProviderLogin, routes, type RouteInput } from '@xpaper/shared'
+import { LocalProviderUrl, ProviderLogin, routes, type RouteInput } from '@xpaper/shared'
 import type { z } from 'zod'
 import { all, get, json, run, type DB } from '../db/store.ts'
-import { conflict, endpoint, Fault, missing, Outcome, type Emit } from '../http.ts'
+import { conflict, endpoint, Fault, invalid, missing, Outcome, type Emit } from '../http.ts'
 import { FileCredentials } from './credentials.ts'
 
 type Local = Omit<RouteInput<'createLocalProvider', 'body'>, 'api_key' | 'id' | 'api'> & {
@@ -46,7 +46,12 @@ export class Connections {
   constructor(root: string, private db: DB, private emit: Emit) {
     this.credentials = new FileCredentials(root)
     this.models = builtinModels({ credentials: this.credentials })
-    for (const { spec } of all<{ spec: string }>(db, 'SELECT spec FROM local_providers ORDER BY id')) this.register(JSON.parse(spec))
+    for (const { spec } of all<{ spec: string }>(db, 'SELECT spec FROM local_providers ORDER BY id')) {
+      const local: Local = JSON.parse(spec)
+      // Keep legacy entries editable and deletable while disabling connections to insecure URLs.
+      if (LocalProviderUrl.safeParse(local.base_url).success) this.register(local)
+      else this.locals.set(local.id, local)
+    }
   }
 
   private register(local: Local) {
@@ -183,7 +188,10 @@ export class Connections {
         ...prior, ...fields, id: id ?? fields.id ?? 'local-' + randomUUID(),
         api: fields.api ?? prior?.api ?? 'openai-completions',
       } as Local
-      if (!prior && this.models.getProvider(local.id)) conflict('provider_exists', '이미 등록된 공급자 ID입니다.')
+      if (!prior && (this.locals.has(local.id) || this.models.getProvider(local.id))) {
+        conflict('provider_exists', '이미 등록된 공급자 ID입니다.')
+      }
+      if (!LocalProviderUrl.safeParse(local.base_url).success) invalid('루프백 주소 외의 모델 공급자에는 HTTPS가 필요합니다.')
       local.base_url = local.base_url.replace(/\/+$/u, '')
       const urlChanged = Boolean(prior && canonicalLocalUrl(prior.base_url) !== canonicalLocalUrl(local.base_url))
       // Clear any old credential before updating the DB when the destination URL changes,
@@ -193,7 +201,7 @@ export class Connections {
       if (api_key !== undefined && api_key !== null) {
         await this.credentials.modify(local.id, async () => ({ type: 'api_key', key: api_key }))
       }
-      if (!prior || prior.name !== local.name || prior.api !== local.api || urlChanged || api_key !== undefined) this.register(local)
+      if (!prior || !this.models.getProvider(local.id) || prior.name !== local.name || prior.api !== local.api || urlChanged || api_key !== undefined) this.register(local)
       return this.describeLocal(local)
     })
   }

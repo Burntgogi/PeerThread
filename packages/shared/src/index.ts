@@ -114,9 +114,20 @@ export const Reveal = z.object({
 export const Around = z.object({ ...revision, batch: batchWithPosts.nullable(), preview: batchWithPosts.extend({ section: Section.pick({ id: true, title: true, kind: true }).nullable() }).nullable().optional(), target_id: id, revealed_seq: count })
 const handle = z.string().regex(/^[a-z0-9_]{2,20}$/i).transform(value => value.toLowerCase())
 const baseUrl = z.url({ protocol: /^https?$/ }).refine(value => {
-  const url = new URL(value)
-  return !url.username && !url.password && !url.search && !url.hash
+  try {
+    const url = new URL(value)
+    return !url.username && !url.password && !url.search && !url.hash
+  } catch {
+    return false
+  }
 })
+export const LocalProviderUrl = baseUrl.max(2048).refine(value => {
+  const [, scheme, authority] = /^(https?):\/\/([^/\\?#]+)/iu.exec(value.trim()) ?? []
+  if (!authority || authority.includes('@')) return false
+  if (scheme.toLowerCase() === 'https') return true
+  // Check the original host spelling because URL normalizes aliases such as 127.1 to 127.0.0.1.
+  return /^(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]+)?$/i.test(authority)
+}, 'HTTPS is required for non-loopback model providers.')
 export const MockConfig = z.strictObject({ delay_ms: integer(0, 1000).default(40), text: z.string().max(4000).nullable().default(null) })
 // Kept for the M1 web build during the frontend handoff. The server migrates persisted rows and rejects new legacy configurations.
 export const LlmConfig = z.strictObject({
@@ -146,9 +157,10 @@ const localFields = { name: bounded(100), base_url: baseUrl.max(2048),
   api: z.enum(['openai-completions', 'openai-responses', 'anthropic-messages']) }
 const credentialKey = z.string().min(1).max(8192).regex(/^[^\x00-\x1f\x7f]+$/u)
 export const LocalProvider = z.object({ id: providerId, ...localFields, has_api_key: z.boolean() })
-export const LocalProviderCreate = z.strictObject({ id: providerId.optional(), ...localFields,
+const localWritableFields = { ...localFields, base_url: LocalProviderUrl }
+export const LocalProviderCreate = z.strictObject({ id: providerId.optional(), ...localWritableFields,
   api: localFields.api.default('openai-completions'), api_key: credentialKey.optional() })
-export const LocalProviderPatch = z.strictObject({ ...localFields, api_key: credentialKey.nullable() }).partial()
+export const LocalProviderPatch = z.strictObject({ ...localWritableFields, api_key: credentialKey.nullable() }).partial()
 export const ProviderLogin = z.object({
   login_id: z.uuid(), provider_id: providerId,
   state: z.enum(['open_url', 'device_code', 'prompt', 'waiting', 'done', 'error']),

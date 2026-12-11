@@ -2,6 +2,7 @@ import { accessSync, constants, existsSync, mkdirSync, readFileSync, rmSync, wri
 import { createServer } from 'node:net'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const require = createRequire(import.meta.url)
 
@@ -236,7 +237,7 @@ export function printDoctorReport(report) {
   console.log(report.ok ? '결과: 실행 준비 완료\n' : '결과: 위 [FAIL] 항목을 해결한 뒤 다시 실행하세요.\n')
 }
 
-const isEntry = process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/u, '$1'))
+const isEntry = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isEntry) {
   const args = new Set(process.argv.slice(2))
   const report = await runDoctor({ dev: args.has('--dev') })
