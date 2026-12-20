@@ -12,7 +12,7 @@
   <img alt="Pi Harness 1.9.1" src="https://img.shields.io/badge/Pi_Harness-1.9.1-7C3AED">
   <img alt="Local-first SQLite" src="https://img.shields.io/badge/storage-SQLite_WAL_%2B_FTS5-0078D4">
   <img alt="UI Languages" src="https://img.shields.io/badge/UI-EN_%7C_KO_%7C_JA_%7C_%E7%AE%80_%7C_%E7%B9%81-1F883D">
-  <a href="LICENSE"><img alt="AGPL-3.0 라이선스" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
+  <a href="LICENSE"><img alt="SE-PL-1.1 라이선스" src="https://img.shields.io/badge/License-SE--PL--1.1-red"></a>
 </p>
 
 <p align="center">
@@ -168,7 +168,4 @@ npm run test:pdf-corpus   # 저장소 포함 실제 PDF 2편 타임라인·초�
 
 ## 라이선스
 
-[GNU Affero General Public License v3.0 (AGPL-3.0-only)](LICENSE)을 따릅니다.
-
-- 개인 사용, 학술 연구 및 AGPL-3.0 기반 오픈소스 파생 저작물(네트워크/SaaS 제공 시 수정 소스 전체 공개 의무 포함)에 자유롭게 사용할 수 있습니다.
-- AGPL-3.0 공개 의무 없이 비공개 상업 제품이나 독점 SaaS에 통합하려는 기업은 원저작자와 별도 상업 라이선스를 체결해야 합니다.
+[Serio Public License — NonCommercial 1.1](LICENSE)이 적용됩니다. 비상업적 사용과 수정·배포를 허용하며 수정 서버의 소스 공개 의무는 없습니다. 기업 내부 사용과 유료 서비스 등 상업적 이용은 소스 공개 여부와 관계없이 관련 권리자의 사전 서면 허가가 필요합니다. 기존 AGPL 배포본의 권리는 유지됩니다.

@@ -1,4 +1,4 @@
 {
-  "name": "@xpaper/shared", "version": "1.0.0", "license": "AGPL-3.0-only", "type": "module", "private": true,
+  "name": "@xpaper/shared", "version": "1.0.0", "license": "LicenseRef-Serio-NonCommercial-1.1", "type": "module", "private": true,
   "exports": "./src/index.ts", "dependencies": { "zod": "^4.0.0" }
 }

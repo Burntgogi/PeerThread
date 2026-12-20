@@ -174,7 +174,7 @@ async function main() {
       {
         name: 'peerthread-portable',
         version: semverVersion,
-        license: 'AGPL-3.0-only',
+        license: 'LicenseRef-Serio-NonCommercial-1.1',
         private: true,
         type: 'module',
         engines: { node: '>=22.19' },
@@ -190,7 +190,7 @@ async function main() {
       {
         name: '@xpaper/server',
         version: semverVersion,
-        license: 'AGPL-3.0-only',
+        license: 'LicenseRef-Serio-NonCommercial-1.1',
         private: true,
         type: 'module',
       },

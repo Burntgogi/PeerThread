@@ -147,7 +147,7 @@ jobs:
             "",
             '- Self-contained Windows x64 portable bundle: includes Node.js 22.23.5 runtime, prebuilt `better-sqlite3` native binary, built server/web `dist/`, and one-click `PeerThread.cmd` launcher.',
             '- Unzip and double-click `PeerThread.cmd` to start PeerThread and open `http://127.0.0.1:8787` automatically.',
-            '- Licensed under **GNU AGPL-3.0-only**.'
+            '- Licensed under **Serio Public License — NonCommercial 1.1**.'
           ) -join "`n"
           $notesFile = Join-Path $env:RUNNER_TEMP 'release-notes.md'
           [IO.File]::WriteAllText($notesFile, $notes, [Text.UTF8Encoding]::new($false))

@@ -1,7 +1,7 @@
 {
   "name": "@xpaper/server",
   "version": "1.0.0",
-  "license": "AGPL-3.0-only",
+  "license": "LicenseRef-Serio-NonCommercial-1.1",
   "type": "module",
   "private": true,
   "scripts": {
