@@ -1,7 +1,7 @@
 {
   "name": "@xpaper/web",
   "version": "1.0.0",
-  "license": "LicenseRef-Serio-NonCommercial-1.1",
+  "license": "LicenseRef-Serio-NonCommercial-1.2",
   "private": true,
   "type": "module",
   "scripts": {

@@ -1,4 +1,4 @@
 {
-  "name": "@xpaper/shredder", "version": "1.0.0", "license": "LicenseRef-Serio-NonCommercial-1.1", "type": "module", "private": true,
+  "name": "@xpaper/shredder", "version": "1.0.0", "license": "LicenseRef-Serio-NonCommercial-1.2", "type": "module", "private": true,
   "exports": "./src/index.ts", "dependencies": { "@xpaper/shared": "1.0.0" }
 }

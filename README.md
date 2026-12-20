@@ -12,7 +12,7 @@
   <img alt="Pi Harness 1.9.1" src="https://img.shields.io/badge/Pi_Harness-1.9.1-7C3AED">
   <img alt="Local-first SQLite" src="https://img.shields.io/badge/storage-SQLite_WAL_%2B_FTS5-0078D4">
   <img alt="UI Languages" src="https://img.shields.io/badge/UI-EN_%7C_KO_%7C_JA_%7C_%E7%AE%80_%7C_%E7%B9%81-1F883D">
-  <a href="LICENSE"><img alt="SE-PL-1.1 license" src="https://img.shields.io/badge/License-SE--PL--1.1-red"></a>
+  <a href="LICENSE"><img alt="SE-PL-1.2 license" src="https://img.shields.io/badge/License-SE--PL--1.2-red"></a>
 </p>
 
 <p align="center">
@@ -168,4 +168,4 @@ npm run test:pdf-corpus   # verifies bundled real PDFs (timeline + abstract reco
 
 ## License
 
-Original work is under [Serio Public License — NonCommercial 1.1](LICENSE). Noncommercial use, modification and redistribution are permitted without a network source offer. Business use, including internal deployment and paid services, requires prior written permission from the relevant rights holders even if source is published. Earlier AGPL grants remain in effect.
+Original work is under [Serio Public License — NonCommercial 1.2](LICENSE). Noncommercial use, modification and redistribution are permitted without a network source offer. Business use, including internal deployment and paid services, requires prior written permission from the relevant rights holders even if source is published. Earlier AGPL grants remain in effect.

@@ -1,6 +1,6 @@
 {
   "name": "x-paper",
-  "license": "LicenseRef-Serio-NonCommercial-1.1",
+  "license": "LicenseRef-Serio-NonCommercial-1.2",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22.19" },
